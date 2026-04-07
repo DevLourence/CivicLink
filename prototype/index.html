@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLink | Community Modernization Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0a192f', gold: '#b8860b' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Crimson Pro', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-primary font-sans antialiased pt-24">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-black/5 z-50">
+        <nav class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center text-[0.7rem] font-bold uppercase tracking-[3px]">
+            <a href="index.html" class="flex flex-col group">
+                <h1 class="font-serif text-3xl italic leading-none text-primary transform transition group-hover:scale-105">CivicLink</h1>
+                <p class="text-[0.6rem] text-gold font-extrabold mt-1 tracking-[4px]">Central Hub</p>
+            </a>
+            <div class="flex items-center gap-12">
+                <a href="#board" class="hover:text-gold transition">Status Board</a>
+                <a href="login.html" class="px-8 py-3 bg-primary text-white rounded-full hover:bg-gold transition shadow-xl shadow-primary/10">Portal Access</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="max-w-7xl mx-auto px-8 py-24 lg:py-32 flex flex-col md:flex-row items-center justify-between gap-16">
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-block px-4 py-1.5 bg-gold/10 text-gold rounded-full text-[0.6rem] font-extrabold uppercase tracking-[5px] mb-8">Better Community Life</div>
+                <h2 class="font-serif text-6xl lg:text-8xl font-bold italic text-primary leading-[0.9] tracking-tighter mb-10">Governance <br>Empowered.</h2>
+                <p class="max-w-md text-slate-400 text-sm leading-relaxed mb-12 mx-auto md:mx-0 font-medium">Modernizing our community services through digital transparency and direct constituent engagement.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center md:justify-start">
+                    <a href="login.html" class="bg-primary text-white px-10 py-5 rounded-3xl font-bold uppercase tracking-widest text-xs hover:bg-gold transition shadow-2xl shadow-primary/20">Explore Services →</a>
+                </div>
+            </div>
+            <div class="flex-1 relative w-full h-[500px] bg-slate-50 rounded-[4rem] group overflow-hidden border border-slate-100 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1541888941259-7b947d17abb8?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 transition duration-1000 opacity-20">
+                <div class="absolute inset-x-8 bottom-8 p-10 bg-white/90 backdrop-blur-xl border border-black/5 rounded-[3rem] shadow-2xl">
+                   <p class="text-[0.6rem] uppercase tracking-widest text-gold font-bold mb-2">Announcement</p>
+                   <p class="font-serif text-xl font-bold italic">"CivicLink is now fully active for all community residents."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLIC BOARD -->
+        <section id="board" class="max-w-7xl mx-auto px-8 py-32 border-t border-slate-50">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-10">
+                <div>
+                    <h3 class="font-serif text-5xl font-bold italic tracking-tight mb-4">Public Status Board</h3>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest font-bold">Real-time Community Resolution</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="bg-white border border-slate-200 px-8 py-5 rounded-3xl shadow-sm text-center min-w-[140px]">
+                        <p class="text-[0.6rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Active</p>
+                        <p class="text-2xl font-serif font-bold text-primary">12</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 px-8 py-5 rounded-3xl shadow-sm text-center min-w-[140px]">
+                        <p class="text-[0.6rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Resolved</p>
+                        <p class="text-2xl font-serif font-bold text-gold">248</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100/50 hover:bg-white hover:shadow-2xl transition duration-500">
+                    <span class="text-2xl">💡</span>
+                    <h4 class="font-serif text-2xl font-bold mt-6 mb-2 italic">TKT-904 Status</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-8">Broken Street Lamp Repair in Purok 4.</p>
+                    <span class="px-6 py-2 bg-gold/10 text-gold text-[0.6rem] font-bold uppercase tracking-widest rounded-full">Fixing soon</span>
+                </div>
+                <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100/50 hover:bg-white hover:shadow-2xl transition duration-500">
+                    <span class="text-2xl">🚧</span>
+                    <h4 class="font-serif text-2xl font-bold mt-6 mb-2 italic">TKT-901 Status</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-8">Pothole Filling near Community Center.</p>
+                    <span class="px-6 py-2 bg-blue-50 text-blue-500 text-[0.6rem] font-bold uppercase tracking-widest rounded-full">Checking</span>
+                </div>
+                <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100/50 hover:bg-white hover:shadow-2xl transition duration-500">
+                    <span class="text-2xl">⚡</span>
+                    <h4 class="font-serif text-2xl font-bold mt-6 mb-2 italic">TKT-885 Status</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-8">Power Line Clearance in Zone 2.</p>
+                    <span class="px-6 py-2 bg-green-50 text-green-600 text-[0.6rem] font-bold uppercase tracking-widest rounded-full">Done</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-20 border-t border-slate-50 text-center opacity-40">
+        <p class="text-[0.6rem] uppercase tracking-[4px] font-bold">© 2026 CivicLink Community Modernization</p>
+    </footer>
+</body>
+</html>

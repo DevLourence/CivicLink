@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile | CivicLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0a192f', gold: '#b8860b' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Crimson Pro', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-primary pt-24 pb-20">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-100 z-50">
+        <nav class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center text-sm font-bold">
+            <a href="citizen_dashboard.html" class="flex items-center gap-4 hover:text-gold transition">
+                <span class="text-xl">←</span>
+                <span>Back to Hub</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <p class="text-[0.7rem] font-bold text-slate-400">Profile Settings</p>
+                <a href="/public/login.html" class="px-6 py-2.5 bg-primary text-white rounded font-bold text-xs uppercase tracking-widest hover:bg-gold transition shadow-lg shadow-primary/20">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- LEFT PANEL: IDENTITY -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm sticky top-32">
+                    <div class="w-24 h-24 bg-slate-50 border-4 border-gold rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-lg">👤</div>
+                    <h2 class="font-serif text-2xl font-bold tracking-tight">Civic Resident</h2>
+                    <p class="text-gold text-[0.6rem] uppercase tracking-[3px] font-extrabold mt-1">Validated Citizen</p>
+                    
+                    <div class="mt-8 pt-8 border-t border-slate-50 space-y-4 text-left">
+                        <div class="flex justify-between text-[0.65rem] font-bold uppercase tracking-widest text-slate-400">
+                            <span>Status</span>
+                            <span class="text-green-600">Active</span>
+                        </div>
+                        <div class="flex justify-between text-[0.65rem] font-bold uppercase tracking-widest text-slate-400">
+                            <span>Joined</span>
+                            <span class="text-primary">Apr 2026</span>
+                        </div>
+                        <div class="flex justify-between text-[0.65rem] font-bold uppercase tracking-widest text-slate-400">
+                            <span>Requests</span>
+                            <span class="text-primary">16 Total</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: SETTINGS -->
+            <div class="md:col-span-2 space-y-8">
+                
+                <!-- PERSONAL DETAILS -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-10 shadow-sm">
+                    <h3 class="font-serif text-xl font-bold mb-8 italic">Account Details</h3>
+                    <form class="space-y-6" onsubmit="event.preventDefault(); showSuccess();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[0.65rem] uppercase tracking-widest font-bold text-slate-400 mb-2">Member Name</label>
+                                <input type="text" value="Civic Resident" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl font-bold text-sm outline-none focus:border-gold transition">
+                            </div>
+                            <div>
+                                <label class="block text-[0.65rem] uppercase tracking-widest font-bold text-slate-400 mb-2">Direct Contact</label>
+                                <input type="tel" value="0917 555 1234" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl font-bold text-sm outline-none focus:border-gold transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[0.65rem] uppercase tracking-widest font-bold text-slate-400 mb-2">Primary Residence</label>
+                            <input type="text" value="Purok 7, Barangay Central" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl font-bold text-sm outline-none focus:border-gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[0.65rem] uppercase tracking-widest font-bold text-slate-400 mb-2">Change Password</label>
+                            <input type="password" placeholder="Leave empty if same" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl font-bold text-sm outline-none focus:border-gold transition">
+                        </div>
+                        <div class="pt-4">
+                            <button type="submit" class="bg-primary text-white px-8 py-4 rounded-2xl font-bold text-[0.65rem] uppercase tracking-widest hover:bg-gold transition shadow-xl shadow-primary/10">Save Updates</button>
+                            <span id="saveMsg" class="ml-4 text-[0.65rem] font-bold uppercase tracking-widest text-green-600 hidden">✅ Profile Synced</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ACTIVITY HISTORY MOCK -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-10 shadow-sm">
+                    <h3 class="font-serif text-xl font-bold mb-8 italic">Recent History</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 group transition hover:border-gold">
+                            <div>
+                                <p class="text-[0.7rem] font-bold text-primary">BOR-442 | Borrow Gear</p>
+                                <p class="text-[0.6rem] text-slate-400 mt-1 italic">Approved • Pickup ready at office</p>
+                            </div>
+                            <span class="text-[0.55rem] font-bold uppercase text-gold">2h ago</span>
+                        </div>
+                        <div class="flex justify-between items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 opacity-60">
+                            <div>
+                                <p class="text-[0.7rem] font-bold text-primary">TKT-904 | Report Problem</p>
+                                <p class="text-[0.6rem] text-slate-400 mt-1 italic">Resolved • Maintenance completed</p>
+                            </div>
+                            <span class="text-[0.55rem] font-bold uppercase text-slate-400">3 days ago</span>
+                        </div>
+                        <div class="flex justify-between items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 opacity-40">
+                            <div>
+                                <p class="text-[0.7rem] font-bold text-primary">DOC-112 | Get Papers</p>
+                                <p class="text-[0.6rem] text-slate-400 mt-1 italic">Completed • Certificate issued</p>
+                            </div>
+                            <span class="text-[0.55rem] font-bold uppercase text-slate-400">1 week ago</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showSuccess() {
+            const msg = document.getElementById('saveMsg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>
